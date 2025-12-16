@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>para naty #2 💕</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <audio id="musica" src="musica.mp3" loop preload="auto"></audio>
+
+    <div id="bienvenida" class="pantalla-completa">
+        <h1 class="mensaje-bienvenida">carta #2</h1>
+        <button id="abrirCartaBtn" class="boton-abrir">dale click 😎</button>
+    </div>
+
+    <div id="contenedorCarta" class="carta oculto">
+        <h1 class="titulo-principal">Para Naty:</h1>
+        
+        <p class="parrafo">
+            hola naty, la cancion de el dia #2 es "Gatillera" de Alvaro Diaz, esta cancion me hace pensar completa y absolutamente me hace pensar en ti, sobretodo con este verso: "Tú ere' una gatillera (yeah)
+            Me robaste el corazón, pandillera"
+        </p>
+
+        <h2 class="titulo-secundario">💗</h2>
+
+        <p class="parrafo">
+            Al igual que la cancion siento que me robaste el corazon, pero no solo eso, te llevaste algo de mi, un cachito de mi alma, siento que te amo con locura, te extraño demasiado, y quiero decirte que jamas sales de mi mente.
+        </p>
+        
+        <p class="parrafo">
+            Elegi esta cancion hoy que estaba en el gym, estuve pensando que cancion elegir el dia de hoy, pero no porque no tenga canciones de amor que me recuerden a ti, si no, todo lo contrario, te encuentro y te pienso en todos lados todo el tiempo, desde canciones hasta en objetos o situaciones que siento que solo tu entenderias y creo que eso define lo demasiado que estoy enamorado tuyo. 
+            "Morder tus labio' es mi nuevo himno
+            Shorty, tú controla' mi algoritmo
+            Aunque nos rodean 3.5
+            Estoy viendo tus foto' ahora mismo, yeh"
+        </p>
+
+        <p class="firma">
+            <span class="nombre-destinatario">natyyy</span><span class="te-amo-final">TE AMO</span>
+        </p>
+
+        <p class="posdata">
+            pd: te amo, eres mi todo, la fuente de mi felicidad, y te voy a pegar en la lista de rateros del otso que esta en mi corazon porque me lo robaste 💔
+        </p>
+
+        <p class="remitente">
+            De: emicici
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('abrirCartaBtn').addEventListener('click', function() {
+            var musica = document.getElementById('musica');
+            var bienvenida = document.getElementById('bienvenida');
+            var carta = document.getElementById('contenedorCarta');
+
+            // 1. Intentar reproducir la música
+            musica.play().then(() => {
+                // 2. Si la música se reproduce, oculta la bienvenida y muestra la carta
+                bienvenida.style.display = 'none';
+                carta.classList.remove('oculto');
+                document.body.style.backgroundColor = '#EEE'; // Restaurar fondo normal
+            }).catch(error => {
+                // 3. Si hay un error (ej. navegador bloquea auto-play), mostrar la carta de todos modos
+                console.log("Error al reproducir música, mostrando carta:", error);
+                bienvenida.style.display = 'none';
+                carta.classList.remove('oculto');
+                document.body.style.backgroundColor = '#EEE';
+            });
+        });
+    </script>
+</body>
+</html>

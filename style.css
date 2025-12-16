@@ -1,0 +1,127 @@
+:root {
+    --color-tinta: #333;
+    --color-rojo: #C00; 
+    --fondo-papel: #FFFAE0; 
+    --linea-cuaderno: #D8D2BC; 
+    --espacio-linea: 28px; 
+}
+
+body {
+    background-color: #EEE; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Kalam', cursive, serif; 
+    color: var(--color-tinta);
+    transition: background-color 0.5s ease-in-out; 
+}
+
+.pantalla-completa {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+    height: 100vh;
+}
+
+.mensaje-bienvenida {
+    font-size: 2.5em;
+    color: var(--color-rojo);
+    font-family: 'Kalam', cursive, serif;
+    margin-bottom: 30px;
+}
+
+.boton-abrir {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    font-family: 'Kalam', cursive, serif;
+    background-color: var(--color-rojo);
+    color: white;
+    border: 3px solid #800; 
+    border-radius: 8px; 
+    cursor: pointer;
+    transition: background-color 0.2s; 
+}
+.boton-abrir:hover {
+    background-color: #A00;
+}
+
+.oculto {
+    display: none !important;
+}
+
+
+.carta {
+    width: 600px; 
+    padding: 30px 40px; 
+    background-color: var(--fondo-papel);
+    border: 1px solid #999; 
+    line-height: 1.5;
+    position: relative; 
+    
+    background-image: 
+        linear-gradient(to bottom, transparent var(--espacio-linea), var(--linea-cuaderno) var(--espacio-linea), var(--linea-cuaderno) calc(var(--espacio-linea) + 1px), transparent calc(var(--espacio-linea) + 1px));
+    background-size: 100% calc(var(--espacio-linea) + 1px);
+    background-repeat: repeat-y;
+    background-position: 0 45px; 
+}
+
+.carta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 40px; 
+    height: 100%;
+    width: 1px;
+    background: var(--color-rojo);
+    opacity: 0.7;
+}
+
+.parrafo {
+    margin-bottom: 0px; 
+    line-height: var(--espacio-linea); 
+    font-size: 18px; 
+    padding-left: 10px; 
+}
+
+.titulo-principal, .titulo-secundario, .firma, .te-amo-final {
+    color: var(--color-rojo);
+    font-weight: bold; 
+    padding-left: 10px;
+    line-height: normal;
+}
+
+.titulo-principal { font-size: 40px; text-align: center; margin-bottom: 25px;}
+.titulo-secundario { font-size: 30px; text-align: center; margin: 20px 0; }
+.firma { font-size: 25px; margin: 30px 0 10px 0; }
+.te-amo-final { font-size: 35px; }
+.remitente { text-align: right; font-size: 20px; margin-top: 40px; color: var(--color-tinta); }
+.posdata { font-size: 16px; margin-top: 20px; margin-bottom: 0; }
+
+
+@media (max-width: 650px) {
+    .carta {
+        width: 90%; 
+        padding: 20px;
+        background-image: none;
+    }
+    .carta::before {
+        left: 20px;
+    }
+    .parrafo {
+        line-height: 1.5;
+        margin-bottom: 15px;
+    }
+    .pantalla-completa {
+        padding: 20px;
+        max-width: 90%;
+    }
+    .mensaje-bienvenida {
+        font-size: 2em;
+    }
+}
